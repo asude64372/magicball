@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic 8-Ball</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #222;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: background-color 0.5s;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        .ball {
+            width: 200px;
+            height: 200px;
+            background: black;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Magic 8-Ball</h1>
+        <div class="ball" onclick="shakeBall()">🎱</div>
+        <p id="answer">Sorunu sor ve tıkla!</p>
+    </div>
+    <script>
+        const answers = [
+            { text: "Kesinlikle Evet", color: "#28a745" },
+            { text: "Büyük ihtimalle", color: "#34d399" },
+            { text: "Belki", color: "#facc15" },
+            { text: "Emin değilim", color: "#f97316" },
+            { text: "Kesinlikle Hayır", color: "#dc2626" },
+            { text: "Şüpheli", color: "#4f46e5" },
+            { text: "Soruyu tekrar sor", color: "#d946ef" },
+            { text: "Şu an cevap veremem", color: "#0ea5e9" },
+            { text: "İyi bir ihtimal", color: "#9333ea" },
+            { text: "Daha sonra tekrar dene", color: "#14b8a6" },
+            { text: "Olabilir", color: "#3b82f6" },
+            { text: "İmkansız", color: "#f43f5e" },
+            { text: "Sanırım evet", color: "#16a34a" },
+            { text: "Pek sanmıyorum", color: "#db2777" },
+            { text: "Bu kesin!", color: "#22c55e" },
+            { text: "Olmaz", color: "#e11d48" },
+            { text: "Olursa harika olur", color: "#a855f7" },
+            { text: "İhtimaller eşit", color: "#d97706" },
+            { text: "Buna güvenme", color: "#7c3aed" },
+            { text: "Şimdi söyleyemem", color: "#2563eb" },
+            { text: "Muhtemelen", color: "#059669" },
+            { text: "Bunun için dua et", color: "#facc15" },
+            { text: "Kesinlikle hayır!", color: "#dc2626" },
+            { text: "Soruyu değiştir", color: "#eab308" },
+            { text: "Daha net bir soru sor", color: "#f43f5e" },
+            { text: "Kim bilir?", color: "#6d28d9" },
+            { text: "Belki de doğru", color: "#9333ea" },
+            { text: "Şu an uygun değil", color: "#22c55e" },
+            { text: "Bunun zamanı değil", color: "#f97316" },
+            { text: "Kesinlikle mümkün", color: "#34d399" }
+        ];
+
+        function shakeBall() {
+            const randomIndex = Math.floor(Math.random() * answers.length);
+            const selectedAnswer = answers[randomIndex];
+            document.getElementById("answer").textContent = selectedAnswer.text;
+            document.body.style.backgroundColor = selectedAnswer.color;
+        }
+    </script>
+</body>
+</html>
